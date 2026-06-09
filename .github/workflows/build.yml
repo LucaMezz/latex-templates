@@ -27,7 +27,8 @@ jobs:
             texlive-science \
             texlive-bibtex-extra \
             biber \
-            latexmk
+            latexmk \
+            lmodern
 
       - name: Build all templates
         run: make all
