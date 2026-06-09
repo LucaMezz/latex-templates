@@ -1,0 +1,245 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[many, breakable]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{cleveref}
+
+% ── Colour palette ────────────────────────────────────────────────────────────
+\definecolor{accent}{HTML}{2E4057}
+\definecolor{thmgreen}{HTML}{196F3D}
+\definecolor{defblue}{HTML}{1A5276}
+\hypersetup{colorlinks=true, linkcolor=accent, urlcolor=accent}
+
+% ── Custom boxes ──────────────────────────────────────────────────────────────
+\tcbuselibrary{skins, breakable}
+
+\newtcolorbox{complexitybox}{
+  colback=accent!5, colframe=accent!60!black,
+  title=\textbf{Complexity Summary},
+  fonttitle=\bfseries, breakable, enhanced
+}
+
+\newtcolorbox{keyidea}{
+  colback=thmgreen!5, colframe=thmgreen!60!black,
+  title=\textbf{Key Idea},
+  fonttitle=\bfseries, breakable, enhanced
+}
+
+% ── Theorem environments ──────────────────────────────────────────────────────
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{invariant}[theorem]{Loop Invariant}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ── Math shortcuts ────────────────────────────────────────────────────────────
+\newcommand{\bigO}[1]{O\!\left(#1\right)}
+\newcommand{\bigOmega}[1]{\Omega\!\left(#1\right)}
+\newcommand{\bigTheta}[1]{\Theta\!\left(#1\right)}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+
+% ── Document ──────────────────────────────────────────────────────────────────
+\title{%
+  \textbf{Merge Sort}\\[6pt]
+  \large A Complete Technical Reference
+}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introduction}
+% =============================================================================
+
+\textbf{Merge Sort} is a comparison-based, divide-and-conquer sorting algorithm
+first described by John von Neumann in 1945~\cite{knuth1998}.  It is widely used
+in practice because it achieves an optimal $\bigTheta{n \log n}$ worst-case time
+and is stable, making it suitable for sorting linked lists and external (disk-based)
+data.
+
+\begin{keyidea}
+  Split the input in half, recursively sort each half, then \emph{merge} the two
+  sorted halves into one sorted sequence.  The merge step is the algorithmic core.
+\end{keyidea}
+
+% =============================================================================
+\section{Problem Definition}
+% =============================================================================
+
+\begin{definition}[Sorting Problem]
+  Given a sequence $A = \langle a_1, a_2, \ldots, a_n \rangle$ of $n$ elements
+  drawn from a totally ordered set $(S, \leq)$, produce a permutation
+  $\langle a_{\pi(1)}, \ldots, a_{\pi(n)} \rangle$ such that
+  $a_{\pi(1)} \leq a_{\pi(2)} \leq \cdots \leq a_{\pi(n)}$.
+\end{definition}
+
+\noindent\textbf{Input:} Array $A[1 \mathinner{..} n]$ of comparable elements.\\
+\textbf{Output:} $A$ rearranged in non-decreasing order.
+
+% =============================================================================
+\section{Algorithm}
+% =============================================================================
+
+The algorithm consists of two mutually recursive procedures: \textsc{MergeSort}
+(\cref{alg:mergesort}) and \textsc{Merge} (\cref{alg:merge}).
+
+\begin{algorithm}
+\caption{\textsc{MergeSort}($A$, $p$, $r$)}
+\label{alg:mergesort}
+\begin{algorithmic}[1]
+  \Require Array $A$, indices $p \leq r$
+  \If{$p < r$}
+    \State $q \gets \lfloor (p + r) / 2 \rfloor$
+    \State \Call{MergeSort}{$A$, $p$, $q$}
+    \State \Call{MergeSort}{$A$, $q+1$, $r$}
+    \State \Call{Merge}{$A$, $p$, $q$, $r$}
+  \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{\textsc{Merge}($A$, $p$, $q$, $r$)}
+\label{alg:merge}
+\begin{algorithmic}[1]
+  \Require $A[p \mathinner{..} q]$ and $A[q+1 \mathinner{..} r]$ are each sorted
+  \State Copy $A[p \mathinner{..} q]$ to auxiliary array $L$;
+         copy $A[q+1 \mathinner{..} r]$ to $R$
+  \State $i \gets 1$;\ $j \gets 1$;\ $k \gets p$
+  \While{$i \leq |L|$ and $j \leq |R|$}
+    \If{$L[i] \leq R[j]$}
+      \State $A[k] \gets L[i]$;\ $i \gets i + 1$
+    \Else
+      \State $A[k] \gets R[j]$;\ $j \gets j + 1$
+    \EndIf
+    \State $k \gets k + 1$
+  \EndWhile
+  \State Copy remaining elements of $L$ (if any) into $A$
+  \State Copy remaining elements of $R$ (if any) into $A$
+\end{algorithmic}
+\end{algorithm}
+
+% =============================================================================
+\section{Correctness}
+% =============================================================================
+
+\begin{invariant}
+  At the start of each iteration of the while loop in \textsc{Merge}, the subarray
+  $A[p \mathinner{..} k-1]$ contains the $k - p$ smallest elements of
+  $L \cup R$ in sorted order.
+\end{invariant}
+
+\begin{theorem}
+  \textsc{MergeSort} correctly sorts $A[p \mathinner{..} r]$ for all $1 \leq p \leq r \leq n$.
+\end{theorem}
+
+\begin{proof}
+  By strong induction on the length $\ell = r - p + 1$ of the subarray.
+
+  \textbf{Base case} ($\ell = 1$): A single element is trivially sorted.
+
+  \textbf{Inductive step}: Assume \textsc{MergeSort} correctly sorts any subarray
+  of length $< \ell$.  The recursive calls sort $A[p \mathinner{..} q]$ and
+  $A[q+1 \mathinner{..} r]$ correctly (each has length $< \ell$).
+  The loop invariant for \textsc{Merge} is maintained at each iteration (verified
+  by case analysis on whether $L[i] \leq R[j]$).  On termination, all elements
+  have been placed in sorted order, so $A[p \mathinner{..} r]$ is sorted.
+\end{proof}
+
+% =============================================================================
+\section{Complexity Analysis}
+% =============================================================================
+
+\begin{complexitybox}
+  \textbf{Time:} $\bigTheta{n \log n}$ (best, average, and worst case).\\
+  \textbf{Space:} $\bigTheta{n}$ auxiliary memory for the merge step.\\
+  \textbf{Stable:} Yes (the $\leq$ comparison in Merge preserves relative order).\\
+  \textbf{In-place:} No (standard implementation).
+\end{complexitybox}
+
+\subsection{Time Complexity}
+
+The recurrence for the running time $T(n)$ is:
+\[
+  T(n) = \begin{cases} \Theta(1) & n = 1, \\ 2\,T(n/2) + \Theta(n) & n > 1. \end{cases}
+\]
+By the Master Theorem (Case 2, with $a = 2$, $b = 2$, $f(n) = \Theta(n)$,
+and $n^{\log_b a} = n^1$):
+\[
+  T(n) = \bigTheta{n \log n}.
+\]
+
+\subsection{Space Complexity}
+
+Each call to \textsc{Merge} allocates $\Theta(r - p + 1)$ auxiliary memory.
+At any point in the recursion tree only the calls on a single root-to-leaf path
+are active, so the total auxiliary memory is $\Theta(n)$.
+The recursion stack adds $\Theta(\log n)$ frames, which is dominated by $\Theta(n)$.
+
+% =============================================================================
+\section{Variants and Extensions}
+% =============================================================================
+
+\begin{description}
+  \item[Natural Merge Sort] Detects existing sorted runs and merges them;
+        runs in $\bigO{n}$ on already-sorted input.
+  \item[Bottom-up Merge Sort] Iterative; avoids recursion overhead and is
+        well-suited to linked lists.
+  \item[Timsort] Hybrid of Natural Merge Sort and Insertion Sort.
+        Used in CPython and Java's \texttt{Arrays.sort} for objects.
+  \item[External Merge Sort] Generalised to $k$-way merging when data does
+        not fit in RAM; widely used in database systems.
+  \item[Parallel Merge Sort] With $p$ processors achieves $\bigO{n \log n / p}$
+        work, $\bigO{\log^2 n}$ depth.
+\end{description}
+
+% =============================================================================
+\section{Applications}
+% =============================================================================
+
+\begin{itemize}
+  \item Sorting linked lists (merge is $\bigO{1}$-space for lists).
+  \item External sorting of files too large for RAM.
+  \item Counting inversions in $\bigO{n \log n}$ (augmented merge step).
+  \item Used as a stable sort in standard libraries (Timsort).
+\end{itemize}
+
+% =============================================================================
+\section{References}
+% =============================================================================
+
+\begingroup
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}
+  \bibitem{knuth1998}
+    D.~E.\ Knuth,
+    \textit{The Art of Computer Programming, Vol.~3: Sorting and Searching},
+    2nd~ed.\ Addison-Wesley, 1998.
+  \bibitem{clrs}
+    T.~H.\ Cormen, C.~E.\ Leiserson, R.~L.\ Rivest, C.\ Stein,
+    \textit{Introduction to Algorithms}, 4th~ed.\ MIT Press, 2022.
+\end{thebibliography}
+\endgroup
+
+\end{document}

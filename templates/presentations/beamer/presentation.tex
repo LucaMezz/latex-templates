@@ -1,0 +1,185 @@
+\documentclass[aspectratio=169, 12pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{algpseudocode}   % algorithmic environment (no float — works in beamer)
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+% ── Theme ─────────────────────────────────────────────────────────────────────
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+
+% Accent colour override
+\definecolor{accent}{HTML}{2E4057}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{bg=accent, fg=white}
+\setbeamercolor{title}{bg=accent, fg=white}
+
+% ── Helpers ───────────────────────────────────────────────────────────────────
+\newcommand{\bigO}[1]{O\!\left(#1\right)}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+% ── Metadata ─────────────────────────────────────────────────────────────────
+\title{Presentation Title}
+\subtitle{Subtitle or Conference / Course Name}
+\author{Your Name}
+\institute{Monash University}
+\date{\today}
+
+% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{document}
+
+% ── Title slide ───────────────────────────────────────────────────────────────
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ── Outline ───────────────────────────────────────────────────────────────────
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% =============================================================================
+\section{Introduction}
+% =============================================================================
+
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item Why is this problem important or interesting?
+    \item What is the challenge?
+    \item What do we contribute?
+  \end{itemize}
+
+  \vspace{1em}
+  \begin{block}{Research Question}
+    State the central question this talk addresses.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Problem Statement}
+  \begin{definition}
+    A formal definition of the problem or key concept.
+  \end{definition}
+
+  \begin{itemize}
+    \item \textbf{Input:} Description of input.
+    \item \textbf{Output:} Description of output.
+    \item \textbf{Goal:} Minimise / maximise / decide \ldots
+  \end{itemize}
+\end{frame}
+
+% =============================================================================
+\section{Background}
+% =============================================================================
+
+\begin{frame}{Prior Work}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Approach A}
+      \begin{itemize}
+        \item Pro: fast in practice
+        \item Con: $\bigO{n^2}$ worst case
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Approach B}
+      \begin{itemize}
+        \item Pro: optimal asymptotically
+        \item Con: high constant factor
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{1em}
+  \textbf{Our approach} bridges both: $\bigO{n \log n}$ with low constants.
+\end{frame}
+
+% =============================================================================
+\section{Main Results}
+% =============================================================================
+
+\begin{frame}{Key Theorem}
+  \begin{theorem}[Main Result]
+    Statement of the main theorem in concise, readable form.
+  \end{theorem}
+
+  \pause
+
+  \begin{proof}[Proof sketch]
+    High-level argument.  Full proof in the paper.
+  \end{proof}
+\end{frame}
+
+\begin{frame}{Algorithm}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{algorithmic}[1]
+        \Require Array $A[1 \mathinner{..} n]$
+        \Ensure $A$ sorted
+        \If{$n \leq 1$} \Return \EndIf
+        \State $m \gets \lfloor n/2 \rfloor$
+        \State \Call{Sort}{$A[1\mathinner{..}m]$}
+        \State \Call{Sort}{$A[m+1\mathinner{..}n]$}
+        \State \Call{Merge}{$A$, $m$}
+      \end{algorithmic}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{exampleblock}{Complexity}
+        \textbf{Time:} $\bigO{n \log n}$\\
+        \textbf{Space:} $\bigO{n}$\\
+        \textbf{Stable:} Yes
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Results}
+  \begin{table}
+    \centering
+    \begin{tabular}{@{}lcc@{}}
+      \toprule
+      \textbf{Method} & \textbf{Time} & \textbf{Space} \\
+      \midrule
+      Baseline   & $\bigO{n^2}$       & $\bigO{1}$      \\
+      Our Method & $\bigO{n \log n}$  & $\bigO{n}$      \\
+      \bottomrule
+    \end{tabular}
+    \caption{Comparison with baselines.}
+  \end{table}
+\end{frame}
+
+% =============================================================================
+\section{Conclusion}
+% =============================================================================
+
+\begin{frame}{Conclusion}
+  \begin{block}{Summary}
+    \begin{itemize}
+      \item We proved \ldots
+      \item We showed experimentally \ldots
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Future Work}
+    \begin{itemize}
+      \item Extend to the weighted case.
+      \item Investigate lower bounds.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Questions}
+  \begin{center}
+    {\Large Thank you!}\\[1em]
+    \texttt{you@email.com}\\[2em]
+    {\small Slides and paper available at \texttt{github.com/you/project}}
+  \end{center}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,150 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage[style=alphabetic, backend=biber, maxbibnames=99]{biblatex}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{cleveref}
+
+\addbibresource{references.bib}
+
+\definecolor{linkblue}{HTML}{0066CC}
+\hypersetup{colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue}
+
+% ── Theorem environments ──────────────────────────────────────────────────────
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ── Math shortcuts ────────────────────────────────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bigO}[1]{O\!\left(#1\right)}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+% ── Document ──────────────────────────────────────────────────────────────────
+\title{\textbf{Paper Title}}
+\author{
+  Your Name\\
+  \small Monash University, Melbourne, Australia\\
+  \small \texttt{you@email.com}
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  A concise description of the problem, your approach, and the main contributions.
+  Typically 150--250 words. State the key result and its significance without
+  assuming the reader has read the rest of the paper.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Motivate the problem and explain why it is important or interesting.
+Summarise the main contributions as a bulleted list:
+\begin{itemize}
+  \item We prove that \ldots (\cref{sec:main}).
+  \item We give an algorithm for \ldots with time complexity $\bigO{n \log n}$
+        (\cref{sec:algorithm}).
+  \item We show experimentally that \ldots (\cref{sec:experiments}).
+\end{itemize}
+
+\paragraph{Paper organisation.}
+\Cref{sec:background} introduces background material.
+\Cref{sec:main} contains the main theoretical results.
+\Cref{sec:algorithm} presents the algorithm.
+\Cref{sec:conclusion} concludes with open problems.
+
+\section{Background}
+\label{sec:background}
+
+Introduce notation, key definitions, and relevant prior work.
+Cite related papers as appropriate~\cite{example2024}.
+
+\begin{definition}
+  \label{def:graph}
+  A \emph{directed graph} $G = (V, E)$ consists of a finite vertex set $V$
+  and an edge set $E \subseteq V \times V$.
+  The \emph{in-degree} of $v \in V$ is $\deg^-(v) = \abs{\{u : (u,v) \in E\}}$.
+\end{definition}
+
+\section{Main Results}
+\label{sec:main}
+
+\begin{theorem}
+  \label{thm:main}
+  Statement of the main theorem.
+\end{theorem}
+
+\begin{proof}
+  Proof of \cref{thm:main}.  For the inductive step, assume the claim holds for
+  all inputs of size $< n$.  \ldots
+\end{proof}
+
+\begin{lemma}
+  \label{lem:key}
+  A technical lemma used in the proof above.
+\end{lemma}
+
+\begin{proof}
+  Proof of \cref{lem:key}.
+\end{proof}
+
+\section{Algorithm}
+\label{sec:algorithm}
+
+\begin{algorithm}
+\caption{Descriptive Algorithm Name}
+\label{alg:main}
+\begin{algorithmic}[1]
+  \Require Graph $G = (V, E)$, source $s \in V$
+  \Ensure Shortest distances $d[v]$ for all $v \in V$
+  \State $d[v] \gets \infty$ for all $v \in V$;\ $d[s] \gets 0$
+  \State $Q \gets$ priority queue containing all $v \in V$, keyed by $d[v]$
+  \While{$Q \neq \emptyset$}
+    \State $u \gets \operatorname{ExtractMin}(Q)$
+    \For{each neighbour $v$ of $u$}
+      \If{$d[u] + w(u,v) < d[v]$}
+        \State $d[v] \gets d[u] + w(u,v)$
+        \State $\operatorname{DecreaseKey}(Q, v, d[v])$
+      \EndIf
+    \EndFor
+  \EndWhile
+  \Return $d$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}
+  \Cref{alg:main} runs in $\bigO{(|V| + |E|)\log|V|}$ time using a binary heap.
+\end{theorem}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Summarise the contributions and list open problems or directions for future work.
+
+\printbibliography
+
+\end{document}

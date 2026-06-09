@@ -1,0 +1,149 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage[many, breakable]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+% ── Colour palette ────────────────────────────────────────────────────────────
+\definecolor{defblue}{HTML}{1A5276}
+\definecolor{thmgreen}{HTML}{196F3D}
+\definecolor{exorange}{HTML}{A04000}
+\definecolor{propviolet}{HTML}{6C3483}
+\definecolor{rmkgray}{HTML}{424242}
+
+% ── tcolorbox theorem environments ───────────────────────────────────────────
+\tcbuselibrary{theorems, skins, breakable}
+
+\newtcbtheorem[number within=section]{theorem}{Theorem}{
+  colback=thmgreen!6, colframe=thmgreen!70!black,
+  fonttitle=\bfseries, breakable, enhanced
+}{thm}
+
+\newtcbtheorem[use counter from=theorem]{lemma}{Lemma}{
+  colback=thmgreen!3, colframe=thmgreen!50!black,
+  fonttitle=\bfseries, breakable, enhanced
+}{lem}
+
+\newtcbtheorem[use counter from=theorem]{corollary}{Corollary}{
+  colback=thmgreen!3, colframe=thmgreen!40!black,
+  fonttitle=\bfseries, breakable, enhanced
+}{cor}
+
+\newtcbtheorem[use counter from=theorem]{definition}{Definition}{
+  colback=defblue!6, colframe=defblue!70!black,
+  fonttitle=\bfseries, breakable, enhanced
+}{def}
+
+\newtcbtheorem[use counter from=theorem]{proposition}{Proposition}{
+  colback=propviolet!5, colframe=propviolet!60!black,
+  fonttitle=\bfseries, breakable, enhanced
+}{prop}
+
+\newtcbtheorem[use counter from=theorem]{example}{Example}{
+  colback=exorange!5, colframe=exorange!60!black,
+  fonttitle=\bfseries, breakable, enhanced
+}{ex}
+
+\newtcolorbox{remark}{
+  colback=rmkgray!5, colframe=rmkgray!40,
+  fonttitle=\bfseries, title=Remark, breakable, enhanced
+}
+
+% ── Proof environment (plain amsthm) ─────────────────────────────────────────
+\theoremstyle{plain}
+\newtheorem*{claimstar}{Claim}
+
+% ── Common math shortcuts ─────────────────────────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bigO}[1]{O\!\left(#1\right)}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\im}{im}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+
+\hypersetup{colorlinks=true, linkcolor=defblue!80!black, urlcolor=defblue}
+
+% ── Document ──────────────────────────────────────────────────────────────────
+\title{\textbf{Course / Topic Name}\\[4pt]\large Subtitle or Semester}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introduction}
+% =============================================================================
+
+Brief motivation and overview of the topic.
+
+% =============================================================================
+\section{Foundations}
+% =============================================================================
+
+\begin{definition}{Metric Space}{metric-space}
+  A \textbf{metric space} is a pair $(X, d)$ where $X$ is a set and
+  $d : X \times X \to \R_{\geq 0}$ satisfies, for all $x, y, z \in X$:
+  \begin{enumerate}[label=(\roman*)]
+    \item $d(x, y) = 0 \iff x = y$ \hfill\textit{(identity of indiscernibles)}
+    \item $d(x, y) = d(y, x)$ \hfill\textit{(symmetry)}
+    \item $d(x, z) \leq d(x, y) + d(y, z)$ \hfill\textit{(triangle inequality)}
+  \end{enumerate}
+\end{definition}
+
+\begin{example}{Euclidean Space}{euclidean}
+  $\R^n$ equipped with $d(x, y) = \norm{x - y}_2$ is a metric space.
+\end{example}
+
+\begin{theorem}{Cauchy--Schwarz Inequality}{cauchy-schwarz}
+  For all $u, v \in \R^n$,
+  \[
+    \abs{\langle u, v \rangle} \leq \norm{u}_2 \norm{v}_2,
+  \]
+  with equality if and only if $u$ and $v$ are linearly dependent.
+\end{theorem}
+
+\begin{proof}
+  Consider the quadratic $p(t) = \norm{u + tv}^2 \geq 0$ for all $t \in \R$.
+  Expanding gives $\norm{v}^2 t^2 + 2\langle u, v\rangle t + \norm{u}^2 \geq 0$.
+  A non-negative quadratic has non-positive discriminant, so
+  $4\langle u, v\rangle^2 - 4\norm{u}^2\norm{v}^2 \leq 0$, which is the result.
+\end{proof}
+
+\begin{remark}
+  The proof generalises immediately to any inner product space.
+\end{remark}
+
+% =============================================================================
+\section{Further Topics}
+% =============================================================================
+
+Add more sections, definitions, and theorems here.
+
+\begin{proposition}{Name}{label}
+  Statement of proposition.
+\end{proposition}
+
+\begin{proof}
+  Proof here.
+\end{proof}
+
+\end{document}

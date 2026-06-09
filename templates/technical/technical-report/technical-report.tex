@@ -1,0 +1,189 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{cleveref}
+
+\addbibresource{references.bib}
+
+\definecolor{accent}{HTML}{2E4057}
+\hypersetup{colorlinks=true, linkcolor=accent, urlcolor=accent, citecolor=accent}
+
+% ── Header / footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textit{Technical Report --- Short Title}}
+\lhead{\textit{Your Name}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Theorem environments ──────────────────────────────────────────────────────
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ── Math shortcuts ────────────────────────────────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\bigO}[1]{O\!\left(#1\right)}
+
+% ── Title page ────────────────────────────────────────────────────────────────
+\title{%
+  \vspace{2cm}
+  {\Huge\bfseries Technical Report Title}\\[12pt]
+  {\Large Subtitle or Version 1.0}\\[24pt]
+  {\large Technical Report}
+  \vspace{1cm}
+}
+\author{%
+  \textbf{Your Name}\\
+  \small Monash University, Melbourne, Australia\\
+  \small \texttt{you@email.com}
+}
+\date{\today}
+
+% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+  Summarise the problem, approach, and key findings.  Readers should be able to
+  understand the scope and main takeaways of this report from the abstract alone.
+  Aim for 200--300 words.
+\end{abstract}
+
+\tableofcontents
+\listoffigures    % remove if no figures
+\listoftables     % remove if no tables
+
+% =============================================================================
+\chapter{Introduction}
+% =============================================================================
+
+Describe the problem being addressed, why it matters, and the scope of this report.
+Briefly state the main findings or contributions.
+
+\section{Motivation}
+
+\section{Scope and Objectives}
+
+\section{Report Organisation}
+
+\Cref{chap:background} reviews background material.
+\Cref{chap:methodology} describes the methodology.
+\Cref{chap:results} presents the results.
+\Cref{chap:discussion} discusses implications.
+\Cref{chap:conclusion} concludes.
+
+% =============================================================================
+\chapter{Background}
+\label{chap:background}
+% =============================================================================
+
+Introduce necessary background, notation, and related work.
+
+\begin{definition}
+  \label{def:example}
+  Formal definition of a key concept.
+\end{definition}
+
+Cite relevant prior work as needed~\cite{example2024}.
+
+% =============================================================================
+\chapter{Methodology}
+\label{chap:methodology}
+% =============================================================================
+
+Describe your approach, models, algorithms, or experimental setup in enough detail
+that a reader could reproduce the work.
+
+\section{Approach Overview}
+
+\section{Algorithm / Model}
+
+\begin{algorithm}
+\caption{Method Name}
+\begin{algorithmic}[1]
+  \Require Input description
+  \Ensure Output description
+  \State Initialise
+  \While{not converged}
+    \State Update step
+  \EndWhile
+  \Return result
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Setup}
+
+Describe datasets, hardware, evaluation metrics, and baselines.
+
+% =============================================================================
+\chapter{Results}
+\label{chap:results}
+% =============================================================================
+
+Present your findings objectively.  Use tables and figures to summarise
+quantitative results.
+
+\begin{table}[h]
+  \centering
+  \caption{Performance comparison of methods on benchmark dataset.}
+  \label{tab:results}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Method} & \textbf{Metric A} & \textbf{Metric B} & \textbf{Time (s)} \\
+    \midrule
+    Baseline A  & 0.82 & 0.79 & 12.3 \\
+    Baseline B  & 0.85 & 0.81 & 45.6 \\
+    Our Method  & \textbf{0.91} & \textbf{0.88} & 23.1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =============================================================================
+\chapter{Discussion}
+\label{chap:discussion}
+% =============================================================================
+
+Interpret the results.  Address limitations, potential sources of error,
+and the broader implications of your findings.
+
+\section{Analysis}
+
+\section{Limitations}
+
+\section{Future Work}
+
+% =============================================================================
+\chapter{Conclusion}
+\label{chap:conclusion}
+% =============================================================================
+
+Summarise the key contributions, findings, and recommended next steps.
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

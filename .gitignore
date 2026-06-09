@@ -1,0 +1,42 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.lof
+*.lot
+*.idx
+*.ind
+*.ilg
+*.lol
+*.maf
+*.mtc
+*.mtc0
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.xdy
+
+# Compiled output (built by CI; see GitHub Pages for previews)
+*.pdf
+
+# Editor and OS files
+*.swp
+*~
+.DS_Store
+.vscode/
+*.tmp

@@ -1,0 +1,188 @@
+\documentclass[8pt,a4paper,landscape]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[landscape, margin=0.6cm]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{lmodern}
+
+% ── Layout ────────────────────────────────────────────────────────────────────
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{1em}
+\setlength{\columnseprule}{0.3pt}
+\setlist{nosep, leftmargin=1.2em, itemsep=1pt}
+
+% ── Section style ─────────────────────────────────────────────────────────────
+\definecolor{hdr}{HTML}{2E4057}
+\titleformat{\section}
+  {\small\bfseries\color{white}}
+  {}{0pt}
+  {\colorbox{hdr}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering##1}}}
+\titlespacing{\section}{0pt}{4pt}{2pt}
+
+\titleformat{\subsection}{\small\bfseries\color{hdr}}{}{0pt}{}[\vspace{-4pt}\hrule]
+\titlespacing{\subsection}{0pt}{3pt}{1pt}
+
+% ── Helpers ───────────────────────────────────────────────────────────────────
+\newcommand{\kv}[2]{\texttt{#1} & \small #2 \\}
+\newcommand{\bigO}[1]{$O(#1)$}
+\newcommand{\bT}[1]{$\Theta(#1)$}
+
+% ── Document ──────────────────────────────────────────────────────────────────
+\begin{document}
+
+\begin{center}
+  {\normalsize\textbf{Algorithms \& Complexity Cheatsheet}}
+  \hfill
+  {\small Your Name \textbar\ \today}
+\end{center}
+\vspace{2pt}
+\hrule
+\vspace{4pt}
+
+\begin{multicols}{4}
+
+% ────────────────────────────
+\section{Asymptotic Notation}
+
+$f = O(g)$: $\exists\,c,n_0 : f(n) \leq c\,g(n)\ \forall n \geq n_0$\\
+$f = \Omega(g)$: $\exists\,c,n_0 : f(n) \geq c\,g(n)\ \forall n \geq n_0$\\
+$f = \Theta(g)$: $f = O(g)$ and $f = \Omega(g)$\\
+$f = o(g)$: $\lim_{n\to\infty} f(n)/g(n) = 0$\\
+$f = \omega(g)$: $\lim_{n\to\infty} f(n)/g(n) = \infty$
+
+\subsection{Common growth rates}
+$O(1) \subset O(\log n) \subset O(n) \subset O(n\log n)$\\
+$\phantom{O(1)} \subset O(n^2) \subset O(2^n) \subset O(n!)$
+
+% ────────────────────────────
+\section{Sorting}
+
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Alg.} & \textbf{Best} & \textbf{Avg} & \textbf{Worst} \\
+\midrule
+Merge  & \bT{n\log n} & \bT{n\log n} & \bT{n\log n} \\
+Quick  & \bT{n\log n} & \bT{n\log n} & \bigO{n^2}   \\
+Heap   & \bT{n\log n} & \bT{n\log n} & \bT{n\log n} \\
+Insert & \bT{n}       & \bigO{n^2}   & \bigO{n^2}   \\
+Bubble & \bT{n}       & \bigO{n^2}   & \bigO{n^2}   \\
+Count  & \multicolumn{3}{l}{\bT{n+k}, stable}       \\
+Radix  & \multicolumn{3}{l}{\bT{nk}, stable}        \\
+\bottomrule
+\end{tabular}
+
+Comparison sort lower bound: $\Omega(n \log n)$.
+
+% ────────────────────────────
+\section{Graph Algorithms}
+
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Algorithm} & \textbf{Time} \\
+\midrule
+BFS / DFS          & \bigO{V+E}          \\
+Dijkstra (bin.~heap) & \bigO{(V+E)\log V} \\
+Dijkstra (Fib.~heap) & \bigO{E + V\log V} \\
+Bellman-Ford       & \bigO{VE}           \\
+Floyd-Warshall     & \bigO{V^3}          \\
+Prim (bin.~heap)   & \bigO{E\log V}      \\
+Kruskal            & \bigO{E\log E}      \\
+Topological sort   & \bigO{V+E}          \\
+Tarjan SCC         & \bigO{V+E}          \\
+\bottomrule
+\end{tabular}
+
+% ────────────────────────────
+\section{Data Structures}
+
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Struct} & \textbf{Op} & \textbf{Time} \\
+\midrule
+Array         & access  & \bigO{1}       \\
+              & search  & \bigO{n}       \\
+Linked list   & insert  & \bigO{1}       \\
+Hash table    & search  & \bigO{1}*      \\
+BST (bal.)    & search  & \bigO{\log n}  \\
+Heap          & insert  & \bigO{\log n}  \\
+              & min/max & \bigO{1}       \\
+Union-Find    & find    & \bigO{\alpha(n)}\\
+\bottomrule
+\end{tabular}
+* amortised / expected
+
+% ────────────────────────────
+\section{Master Theorem}
+
+$T(n) = aT(n/b) + f(n)$, $a\geq1$, $b>1$:
+
+Let $c^* = \log_b a$.
+
+\textbf{Case 1:} $f(n) = O(n^{c^*-\eps})$ $\Rightarrow$ $T = \Theta(n^{c^*})$
+
+\textbf{Case 2:} $f(n) = \Theta(n^{c^*}\log^k n)$ $\Rightarrow$ $T = \Theta(n^{c^*}\log^{k+1} n)$
+
+\textbf{Case 3:} $f(n) = \Omega(n^{c^*+\eps})$ and regularity $\Rightarrow$ $T = \Theta(f(n))$
+
+Examples:\\
+Merge sort: $T(n)=2T(n/2)+\Theta(n) \Rightarrow \Theta(n\log n)$\\
+Binary search: $T(n)=T(n/2)+\Theta(1) \Rightarrow \Theta(\log n)$
+
+% ────────────────────────────
+\section{Dynamic Programming}
+
+\begin{itemize}
+  \item Identify overlapping subproblems
+  \item Define $dp[i]$ and recurrence
+  \item Choose top-down (memo) or bottom-up (tab)
+\end{itemize}
+
+\textbf{LCS:} $dp[i][j]=$\\
+\quad$dp[i-1][j-1]+1$ if $s_i=t_j$\\
+\quad$\max(dp[i-1][j], dp[i][j-1])$ else\\
+Time: \bigO{mn}
+
+\textbf{0-1 Knapsack:} \bigO{nW}\\
+\textbf{Coin change:} \bigO{nA}\\
+\textbf{Edit distance:} \bigO{mn}\\
+\textbf{Matrix chain:} \bigO{n^3}
+
+% ────────────────────────────
+\section{Graph Properties}
+
+Tree: connected, acyclic, $|E|=|V|-1$\\
+DAG: directed, acyclic (has topological sort)\\
+Bipartite: 2-colourable, no odd cycles\\
+Planar: $V - E + F = 2$ (Euler)\\
+\quad $E \leq 3V - 6$ (simple planar)
+
+% ────────────────────────────
+\section{Complexity Classes}
+
+$P \subseteq NP \subseteq PSPACE \subseteq EXPTIME$\\
+$P$: decidable in poly time\\
+$NP$: verifiable in poly time\\
+$NP$-complete: $NP$ + $NP$-hard\\
+$NP$-hard: every $NP$ problem reduces to it
+
+\textbf{Classic NPC problems:}
+\begin{itemize}
+  \item SAT, 3-SAT (Cook-Levin)
+  \item Vertex Cover, Independent Set
+  \item Hamiltonian Path/Cycle, TSP
+  \item Subset Sum, Knapsack
+  \item Graph Colouring ($k \geq 3$)
+\end{itemize}
+
+\end{multicols}
+
+\end{document}
